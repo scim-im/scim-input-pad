@@ -2,10 +2,10 @@ SCIM_Input_Pad
 VERSION_1_0
 
 BEGIN_GROUP
-NAME=Chinese
+_NAME=Chinese
 
 BEGIN_TABLE
-NAME=Numbers
+_NAME=Numbers
 COLUMNS=6
 零 壹 贰 叁 肆 伍 陆
 柒 捌 玖 拾 佰 仟 〇
@@ -65,7 +65,7 @@ COLUMNS=4
 END_TABLE
 
 BEGIN_TABLE
-NAME=Bopomofo
+_NAME=Bopomofo
 COLUMNS=6
 0x3105 0x3106 0x3107 
 0x3108 0x3109 0x310A 0x310B 0x310C 0x310D 

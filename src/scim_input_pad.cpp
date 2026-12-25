@@ -567,7 +567,7 @@ create_group_page (const InputGroupPointer &group)
             g_object_set_data (G_OBJECT (vbox), "table_widget", 0);
             gtk_notebook_append_page (GTK_NOTEBOOK (notebook),
                                       vbox,
-                                      gtk_label_new (table->get_name ().c_str ()));
+                                      gtk_label_new (_(table->get_name ().c_str ())));
         }
     }
 
@@ -633,7 +633,7 @@ create_group_notebook (const std::vector <InputGroupPointer> &groups)
         if (groups [i]->number_of_tables () > 0) {
             gtk_notebook_append_page (GTK_NOTEBOOK (notebook),
                                       create_group_page (groups [i]),
-                                      gtk_label_new (groups [i]->get_name ().c_str ()));
+                                      gtk_label_new (_(groups [i]->get_name ().c_str ())));
         }
     }
 

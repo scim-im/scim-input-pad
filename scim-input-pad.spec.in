@@ -18,8 +18,8 @@ PreReq:         /sbin/ldconfig, /bin/sh
 
 Requires:	scim >= @SCIM_VERSION@
 BuildRequires:  scim-devel >= @SCIM_VERSION@
-Requires:	gtk2 >= @GTK_VERSION@
-BuildRequires:	gtk2-devel >= @GTK_VERSION@
+Requires:	gtk4 >= @GTK_VERSION@
+BuildRequires:	gtk4-devel >= @GTK_VERSION@
 
 %description
 SCIM is a developing platform to significant reduce the difficulty of 
@@ -45,7 +45,6 @@ make
 make DESTDIR=${RPM_BUILD_ROOT} install
 
 rm -f $RPM_BUILD_ROOT/@SCIM_MODULEDIR@/Helper/input-pad.{a,la}
-rm -f $RPM_BUILD_ROOT/%{_libdir}/libscim-input-pad.{a,la,so}
 
 %clean
 [ -n "$RPM_BUILD_ROOT" -a "$RPM_BUILD_ROOT" != / ] && rm -rf $RPM_BUILD_ROOT
@@ -54,11 +53,7 @@ rm -f $RPM_BUILD_ROOT/%{_libdir}/libscim-input-pad.{a,la,so}
 %defattr(-, root, root)
 %doc AUTHORS COPYING NEWS README ChangeLog
 %{_bindir}/scim-input-pad
-%{_libdir}/libscim-input-pad.so.*
 %{_datadir}/locale/*/LC_MESSAGES/scim-input-pad.mo
 @SCIM_MODULEDIR@/Helper/input-pad.so
 @SCIM_ICONDIR@/input-pad.png
-@SCIM_INPUT_PAD_DATADIR@/base.pad
-@SCIM_INPUT_PAD_DATADIR@/japanese.pad
-@SCIM_INPUT_PAD_DATADIR@/chinese.pad
-@SCIM_INPUT_PAD_DATADIR@/keyboard.pad
+@SCIM_INPUT_PAD_DATADIR@/*.pad

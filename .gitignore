@@ -1,0 +1,35 @@
+# autotools
+Makefile
+Makefile.in
+/aclocal.m4
+/autom4te.cache/
+/build-aux/
+/config.h
+/config.h.in
+/config.h.in~
+/config.log
+/config.status
+/configure
+/configure~
+/libtool
+/stamp-h1
+/m4/
+/ABOUT-NLS
+/scim-input-pad.spec
+# gettext
+/po/*
+!/po/*.po
+!/po/LINGUAS
+!/po/Makevars
+!/po/POTFILES.in
+!/po/ChangeLog
+# build output
+.deps/
+.libs/
+*.o
+*.lo
+*.la
+*.gmo
+/scim-input-pad-*.tar.*
+/data/*.pad
+/data/scim-input-pad

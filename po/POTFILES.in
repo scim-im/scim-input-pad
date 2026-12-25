@@ -1,6 +1,4 @@
+# List of source files which contain translatable strings.
 src/scim_input_group.cpp
 src/scim_input_pad.cpp
-data/base.pad.in
-data/japanese.pad.in
-data/chinese.pad.in
-data/keyboard.pad.in
+data/pad-names.h

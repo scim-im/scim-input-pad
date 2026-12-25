@@ -2,7 +2,7 @@ SCIM_Input_Pad
 VERSION_1_0
 
 BEGIN_GROUP
-NAME=Korean
+_NAME=Korean
 
 BEGIN_TABLE
 NAME=Hangul Jamo

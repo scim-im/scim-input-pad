@@ -25,6 +25,7 @@ prefix=@prefix@
 exec_prefix=@exec_prefix@
 libdir=@libdir@
 includedir=@includedir@
+datarootdir=@datarootdir@
 localedir=@datadir@/locale
 datadir=@datadir@
 sysconfdir=@sysconfdir@
