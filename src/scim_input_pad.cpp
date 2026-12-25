@@ -25,6 +25,7 @@
  */
 
 #include <wctype.h>
+#include <unistd.h>
 #include <gtk/gtk.h>
 #include <config.h>
 #include "scim_input_group.h"
@@ -47,7 +48,9 @@
 #define SCIM_CONFIG_HELPER_INPUT_PAD_MAIN_WINDOW_XPOS   "/Helper/InputPad/MainWindowXPos"
 #define SCIM_CONFIG_HELPER_INPUT_PAD_MAIN_WINDOW_YPOS   "/Helper/InputPad/MainWindowYPos"
 
-#define SCIM_RECENTLY_USED_PAD_FILE                     "/.scim/input-pad-recently-used.pad"
+// Relative to scim_get_user_state_dir (); older versions kept it in
+// ~/.scim, which is still read when there's no state file.
+#define SCIM_RECENTLY_USED_PAD_FILE                     "/input-pad-recently-used.pad"
 
 static GtkWidget *create_table_page (GtkWidget *table_widget, const InputTablePointer &table, size_t start, size_t n, bool recently);
 static GtkWidget *create_group_page (const InputGroupPointer &group);
@@ -1111,7 +1114,15 @@ create_main_window ()
 static void
 load_recently_used ()
 {
-    String fn = scim_get_home_dir () + String (SCIM_RECENTLY_USED_PAD_FILE);
+    // Fall back to where older versions kept the history.
+    const String dirs [] = { scim_get_user_state_dir (),
+                             scim_get_home_dir () + String ("/.scim") };
+    String fn;
+    for (const String &dir : dirs) {
+        fn = dir + String (SCIM_RECENTLY_USED_PAD_FILE);
+        if (access (fn.c_str (), R_OK) == 0)
+            break;
+    }
 
     std::vector <InputGroupPointer> groups;
 
@@ -1137,7 +1148,7 @@ load_recently_used ()
 static void
 save_recently_used ()
 {
-    String fn = scim_get_home_dir () + String (SCIM_RECENTLY_USED_PAD_FILE);
+    String fn = scim_get_user_state_dir () + String (SCIM_RECENTLY_USED_PAD_FILE);
 
     InputGroupPointer grp = new InputGroup ("Recently Used");
 
@@ -1175,7 +1186,7 @@ void run (const String &display)
 	helper_agent.signal_connect_update_screen (slot (slot_update_screen));
     helper_agent.signal_connect_trigger_property (slot (slot_trigger_property));
 
-    int fd = helper_agent.open_connection (helper_info, display);
+    int fd = helper_agent.open_connection (helper_info);
     GIOChannel *ch = g_io_channel_unix_new (fd);
 
     if (fd >= 0 && ch) {

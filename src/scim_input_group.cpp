@@ -37,7 +37,7 @@
 #endif
 
 #ifndef SCIM_INPUT_PAD_USER_DATADIR
-#define SCIM_INPUT_PAD_USER_DATADIR    "/.scim/input-pad"
+#define SCIM_INPUT_PAD_USER_DATADIR    "/input-pad"
 #endif
 
 // Helper functions
@@ -354,7 +354,7 @@ load_all_input_group_files (std::vector <InputGroupPointer> &groups)
         load_input_group_file (file_list [i], groups);
     }
 
-    get_input_group_file_list (file_list, scim_get_home_dir () + SCIM_INPUT_PAD_USER_DATADIR);
+    get_input_group_file_list (file_list, scim_get_user_data_dir () + SCIM_INPUT_PAD_USER_DATADIR);
 
     for (size_t i = 0; i < file_list.size (); ++i)
         load_input_group_file (file_list [i], groups);
